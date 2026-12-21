@@ -293,11 +293,11 @@
       if (windowpos >= 150) {
         $(".sticky-header").addClass("sticky");
         $(".mobile-sticky").addClass("sticky");
-        $(".sticky-img").attr("src", "assets/img/logo-dark.svg");
+        $(".sticky-img").attr("src", "/assets/img/logo-dark.svg");
       } else {
         $(".sticky-header").removeClass("sticky");
         $(".mobile-sticky").removeClass("sticky");
-        $(".sticky-img").attr("src", "assets/img/logo.svg");
+        $(".sticky-img").attr("src", "/assets/img/logo.svg");
       }
     }
   });
