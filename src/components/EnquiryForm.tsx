@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -20,15 +21,15 @@ export default function EnquiryForm() {
     setStatus("submitting");
     setMessage("");
     try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, source: "enquiry-page" }),
+      const result = await submitEnquiry({
+        ...fields,
+        source: "enquiry-page",
       });
-      const text = await res.text();
-      if (res.ok) {
+      if (result.success) {
         setStatus("success");
-        setMessage(text || "Thank you! Your enquiry has been submitted.");
+        setMessage(
+          "Thank you! Your enquiry has been submitted. Our team will contact you shortly."
+        );
         setFields({
           name: "",
           phone: "",
@@ -40,7 +41,10 @@ export default function EnquiryForm() {
         });
       } else {
         setStatus("error");
-        setMessage(text || "Oops! An error occurred and your message could not be sent.");
+        setMessage(
+          result.message ||
+            "Oops! An error occurred and your message could not be sent."
+        );
       }
     } catch {
       setStatus("error");
